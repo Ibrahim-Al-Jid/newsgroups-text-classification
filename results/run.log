@@ -1,0 +1,127 @@
+{
+ "n_train": 11314,
+ "n_test": 7532,
+ "n_classes": 20,
+ "docs_with_headers_after_cleaning": 108,
+ "empty_docs_train": 300,
+ "cross_validation": {
+  "Complement Naive Bayes": {
+   "cv_macro_f1_mean": 0.7545915696421954,
+   "cv_macro_f1_std": 0.00723335120884678,
+   "seconds": 7.3
+  },
+  "Logistic Regression": {
+   "cv_macro_f1_mean": 0.741963617065483,
+   "cv_macro_f1_std": 0.006807404537891208,
+   "seconds": 304.0
+  },
+  "Linear SVM (word)": {
+   "cv_macro_f1_mean": 0.7496734173356477,
+   "cv_macro_f1_std": 0.008556258970658646,
+   "seconds": 30.5
+  },
+  "Linear SVM (word + char)": {
+   "cv_macro_f1_mean": 0.7683342562488334,
+   "cv_macro_f1_std": 0.005087328533442867,
+   "seconds": 188.1
+  }
+ },
+ "test": {
+  "Dummy (prior)": {
+   "accuracy": 0.05297397769516728,
+   "macro_f1": 0.005030891438658429
+  },
+  "Complement Naive Bayes": {
+   "accuracy": 0.7141529474243229,
+   "macro_f1": 0.6956874858148985
+  },
+  "Logistic Regression": {
+   "accuracy": 0.6882634094530006,
+   "macro_f1": 0.6760981099097062
+  },
+  "Linear SVM (word)": {
+   "accuracy": 0.7015400955921403,
+   "macro_f1": 0.6861111262553224
+  },
+  "Linear SVM (word + char)": {
+   "accuracy": 0.718534253850239,
+   "macro_f1": 0.7062737908439406
+  }
+ },
+ "selected_by_cv": "Linear SVM (word + char)",
+ "per_class_f1": {
+  "alt.atheism": 0.526,
+  "comp.graphics": 0.705,
+  "comp.os.ms-windows.misc": 0.662,
+  "comp.sys.ibm.pc.hardware": 0.682,
+  "comp.sys.mac.hardware": 0.739,
+  "comp.windows.x": 0.783,
+  "misc.forsale": 0.815,
+  "rec.autos": 0.631,
+  "rec.motorcycles": 0.788,
+  "rec.sport.baseball": 0.824,
+  "rec.sport.hockey": 0.902,
+  "sci.crypt": 0.791,
+  "sci.electronics": 0.644,
+  "sci.med": 0.791,
+  "sci.space": 0.753,
+  "soc.religion.christian": 0.753,
+  "talk.politics.guns": 0.652,
+  "talk.politics.mideast": 0.802,
+  "talk.politics.misc": 0.522,
+  "talk.religion.misc": 0.361
+ },
+ "confused_pairs": [
+  {
+   "true": "talk.politics.misc",
+   "predicted": "talk.politics.guns",
+   "count": 89
+  },
+  {
+   "true": "talk.religion.misc",
+   "predicted": "soc.religion.christian",
+   "count": 63
+  },
+  {
+   "true": "alt.atheism",
+   "predicted": "soc.religion.christian",
+   "count": 51
+  },
+  {
+   "true": "comp.windows.x",
+   "predicted": "comp.graphics",
+   "count": 45
+  },
+  {
+   "true": "talk.religion.misc",
+   "predicted": "alt.atheism",
+   "count": 42
+  },
+  {
+   "true": "comp.sys.ibm.pc.hardware",
+   "predicted": "comp.os.ms-windows.misc",
+   "count": 35
+  },
+  {
+   "true": "rec.motorcycles",
+   "predicted": "rec.autos",
+   "count": 32
+  },
+  {
+   "true": "comp.sys.mac.hardware",
+   "predicted": "comp.sys.ibm.pc.hardware",
+   "count": 31
+  }
+ ],
+ "leakage_check": {
+  "linear_svm_word_uncleaned_accuracy": 0.8617896972915561,
+  "linear_svm_word_cleaned_accuracy": 0.7015400955921403,
+  "docs_with_headers_uncleaned": 11314
+ },
+ "learning_curve_accuracy_word_svm": {
+  "0.1": 0.5500531067445565,
+  "0.25": 0.6441848114710568,
+  "0.5": 0.6716675517790759,
+  "1.0": 0.7015400955921403
+ }
+}
